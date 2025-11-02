@@ -1,0 +1,218 @@
+CUBE BLASTERS
+
+A classic arcade-style zero-gravity shooter
+
+1.) INTRODUCTION
+
+Cube Blasters is a 2D space shooting video game similar to the Atari arcade classic Asteroids. In this game, the player pilots a ship within an enclosed playing area and must shoot cubes of varying sizes to clear and advance levels. The game gets progressively more difficult until the player’s ship runs out of shields.
+
+2.) GRAPHICS STYLE
+
+The graphics for this game should look and feel similar to the vector-scan graphics of classic arcade games like Space Wars, Asteroid, Battlezone, and Tempest.
+
+The game will be monochromatic with all lines having a very slight blue tint to them.
+
+All letters and numbers within the game will be made of straight lines with no curves and appear blocky, reminiscent of vector-scan graphics from early 80s video games.
+
+3.) PLAYING AREA
+
+The playing area will be a horizontally aligned rectangle with a 1.33:1 ratio. The players ship and all other play pieces will stay inside this rectangle for the duration of a game.
+
+4.) PLAYER’S SHIP 
+
+The player consists of two shapes: 1.) an isosceles triangle where the short line is half as long as the other two lines, and 2.) a thin parallelogram whose long line is the same length as the two long lines of the triangle. The base (short line) of the triangle rests on the center of the longer parallelogram line. 
+
+5.) SHIP MOVEMENT
+
+The player’s ship can rotate left or right at a constant rate of 1 rotation per 2 seconds. The ship also has forward and reverse thrust movement. Forward thrust accelerates the ship, and reverse thrust decelerates the ship.
+
+When the player releases the thrust button, the ship continues to move at the speed to which it had accelerated until it hits a wall or another object. The ship bounces off walls and other objects at the angles at which it hits them. The idea is to simulate a zero-gravity environment within the play area.
+
+6.) SHIP FIRING
+
+The ship shoots bullets that appear as small dots coming out of its top triangle point. The bullets stop when they hit another object or a wall.
+
+7.) PLAYER CONTROL OF SHIP
+
+Left Arrow: Rotate counterclockwise
+Right Arrow: Rotate clockwise
+Down Arrow: Forward Thrurst
+Up Arrow: Reverse Thrust
+Shift: Fire
+
+8.) SHIP ANIMATION
+
+Small blinking lines appear out of the wide corners of the ship’s parallelogram shape when the player thrusts. The lines are below the corners for forward thrusts and above the corners for reverse thrusts. Other than this, the ship maintains a static shape.
+
+9.) ENEMY OBJECTS
+
+CUBES: 
+
+Cubes are the primary “enemy object” which the player must shoot. There are 3 types of cubes in the game
+
+LARGE CUBES: These cubes are 4 times the size of the ship and move slowly within the playing area.
+MEDIUM CUBES: Medium cubes are half the size of large cubes and move 30% faster through the playing area than large cubes.
+SMALL CUBES: Small cubes are half the size of medium cubes and move 30% faster through the playing area than medium cubes.
+
+Within the game, when a large cube is struck by a bullet, it splits into two medium cubes that veer off in 90 angles from the angle at which it was struck. When a medium cube is struck by a bullet, it splits into two small cubes that veer off in 90 angles from the angle at which it was struck. When a small cube is struck by a bullet, it is removed from the playing area.
+
+MOVEMENT: Cubes float freely through the playing area and bounce off walls and other objects at the angle at which they struck the objects, similar to balls on a billiards table. Only bullets can remove cubes from the playing area. Cubes move at a set speed and do not speed up or slow down when struck by other objects.
+
+ANIMATION: Every cube in the game spins on an axis that runs through opposing corners, giving cubes the appearance that they are spinning like tops. Cubes are not transparent, so the player only sees the faces of the cubes facing them. 
+
+ELECTROBALLS: 
+
+Electroballs are circles with small lightning bolts that orbit around them. They shoot bullets in random directions every two seconds. These bullets have the same properties as the player’s ship bullets, so large and medium cubes will split when struck by these bullets, and small cubes will be removed from the playing area. Bullets from the Electroball can also strike the player’s ship and damage it.
+
+Electroballs are introduced on either the left or right sides of the playing area and move horizontally through the playing area at the same speed as medium cubes. Its angle of movement only changes if it is struck by another object. Like cubes, Electroballs move at a constant speed and cannot move faster or slower. 
+
+If the electroball is struck by a bullet from the player’s ship, it is removed from the playing area.
+
+FRIENDLY OBJECTS
+
+SHIELD BOOSTERS 
+
+Shield boosters are spinning triangles that drop from the top of the playing area and move vertically through the playing area until struck by another object. When the player’s ship touches a shield booster, the player receives a bonus.
+
+10.) GAME MECHANICS
+
+a.) HOME SCREEN
+
+The game launches on a home screen that displays the title of the game (CUBE BLASTERS) in large font, center-justified, in the top half of the screen. In the bottom half of the screen, in smaller font, also center-justified, are the following options:
+
+PRESS ‘H’ FOR HIGH SCORES
+PRESS ‘I’ FOR GAME INSTRUCTIONS
+PRESS SPACE BAR TO PLAY
+
+When the player presses the space bar, the game begins. (See below: GAME MECHANICS)
+
+When the player presses the H key on the keyboard, the screen clears, and the high score tables are displayed. (See below: HIGH SCORE TABLES) Below the high score tables is the following text: 
+PRESS SPACE TO EXIT
+
+When the player presses the space bar, the screen clears, and the home screen displays.
+
+When the player presses the I key on the keyboard, the screen clears, and the text below, also center-justified, appears in its place: 
+
+LEFT ARROW: ROTATE LEFT
+RIGHT ARROW: ROTATE RIGHT
+DOWN ARROW: FORWARD THRUST
+UP ARROW: REVERSE THRUST
+SHIFT: FIRE
+
+P: PAUSE THE GAME
+Q: QUIT THE GAME
+
+PRESS SPACE TO RETURN TO THE HOME SCREEN
+
+When the player presses the space bar, the screen clears, and the home screen displays.
+
+b.) GAME START
+
+At the start of the game, the playing field appears. In the top left corner, just outside of the playing field, is the player’s score, shown at the start as “SCORE: 0”. In the top center, also just  above the playing field, is the level the player is on, shown as “LEVEL: 1”. In the top right corner, also outside of the playing field, is the player’s shield level, shown at the start as “SHIELD: 100%”. 
+
+(NOTE: SCORE, LEVEL, and SHIELD are variables that are updated as the game is played.)
+
+At the center of the screen, the text “READY…” appears for two seconds, then disappears and is replaced by “GO!”, which disappears after one second.
+
+Once “GO!” disappears, the first level begins. The player’s ship, pointing upward, appears on the screen and can be immediately controlled by the player, and four large cubes appear, one in each corner of the playing area. The cubes immediately begin moving at 40 degree angles away from the playing area walls.
+
+The first Electroball appears after 20 seconds of play, and new ones are introduced after 30 seconds. No more than one Electroball can appear in the playing area at a time. If 30 seconds passes, and an Electroball is already in the playing area, the next one will appear 15 seconds after the player shoots the present Electroball.
+
+The first Shield Booster appears after 60 seconds of play, and new ones are introduced after 90 seconds of play. If the player’s shield level is 100% at the start of a level, Shield Boosters will not appear during that level.
+
+c.) COLLISION DETECTION
+
+For purposes of collision detection, all in-game items must touch pixels in order to collide. Items cannot cross over each other. The one exception to this rule is that the thruster animation from the ship does not count toward collisions. 
+
+When a bullet strikes a large cube, the large cube disappears and is removed from the playing area, and two medium cubes appear where the large cube was struck and begin traveling in opposite directions at angles 90 degrees from the angle of the bullet that struck the large cube. 
+
+When a bullet strikes a medium cube, the large cube disappears and is removed from the playing area, and two small cubes appear where the large cube was struck and begin traveling in opposite directions at angles 90 degree from the angle of the bullet that struck medium cube. 
+
+When a bullet strikes a small cube, the small cube disappears and is removed from the playing area.
+
+When a bullet strikes an Electrocube, the Electrocube disappears and is removed from the playing area.
+
+When any object touches the border of the playing area, it bounces off the wall at an opposing angle, similar to a billiards ball striking the edge of a table. 
+
+When two objects collide, the objects bounce off each other at opposing angles, similar to billiard balls striking each other.
+
+When the ship collides with a cube, an Electroball, or a wall, it bounces off the object it collides with at an opposing angle. It continues moving at the same velocity after the collision. 
+
+When the ship collides with a shield booster, the shield booster disappears and is removed from the playing area.
+
+d.) SCORING
+
+When a player’s bullet strikes a large cube, the player is awarded 20 points.
+When a player’s bullet strikes a medium cube, the player is awarded 50 points.
+When a player’s bullet strikes a small cube, the player is awarded 100 points.
+When a player’s bullet strikes an Electroball, the player is awarded 200 points.
+
+No points are awarded to the player if a bullet from an Electrocube strikes another object.
+
+When the player is awarded points, those points are added to the SCORE variable, which displays in the top-left corner of the screen.
+
+e.) SHIELD PENALTIES AND BONUSES
+
+When the player’s ship collides with a wall, no penalty is given.
+When the player’s ship collides with a cube, the player’s shield level drops 10%.
+When the player’s ship collides with a bullet, the player’s shield level drops 15%.
+When the player’s ship collides with an Electroball, the player’s shield level drops 20%.
+
+When the player’s ship collides with a Shield Booster, the player’s shield level increases by 10%, 20%, or 30%. The amount of the shield level increase is determined at random. 
+
+The player’s shield level can not be greater than 100% or less than 0%. If the player’s award from a Shield Booster raises the shield level above 100%, the shield level value reverts to 100%. If a collision results in the shield level dropping below 0%, the shield level value reverts to 0%.
+
+f.) LEVEL COMPLETION
+
+The level is completed when all cubes and Electroballs are removed from the playing area. The text LEVEL COMPLETE appears at the center of the playing area, and a box appears below it with the word BONUS: followed by the value of the bonus (LEVEL * 1000).
+
+For collision detection purposes, the player may freely move the ship over the text without collision or penalty. 
+
+After 3 seconds, the text disappears, the LEVEL variable grows by 1, and the new level is displayed in the LEVEL area at the top of the screen. Then the player's ship is reset to the center of the screen, cubes for next level appear, and the game continues.
+
+g.) NEXT LEVEL START
+
+The LEVEL variable determines the number of large cubes that appear at the beginning of the level. If LEVEL = 1, 4 cubes appear, one in each corner of the screen. When LEVEL > 1, the number of cubes that appear at the beginning of the level is ((LEVEL-1)*2+4), so 2 cubes would be added to the playing field with every new level.
+
+Placement of cubes within the playing field in advancing levels is as follows:
+
+When more than 4 cubes appear at the start of a level, the first 4 cubes appear in the corners of the screen as in level one. 
+
+Each of the next 2 or 4 cubes would appear horizontally across from another cube within the playing field. These cubes begin moving in the same direction as the cube they are placed next to. When only two cubes are added, the corners in which they appear are chosen at random. The same corner cannot be chosen twice.
+
+Each of the following 2 or 4 cubes would appear vertically above or below one of the first four cubes within the playing field. These cubes begin moving in the same direction as the cube they are placed next to. When only two cubes are added, the corners in which they appear are chosen at random. The same corner cannot be chosen twice.
+
+Each of the following 2 or 4 cubes would appear diagonally across from one of the first four cubes within the playing field. These cubes begin moving in the same direction as the cube they are placed next to. When only two cubes are added, the corners in which they appear are chosen at random. The same corner cannot be chosen twice.
+
+At level 8, when the number of cubes at the start of a level rises above 16, subsequent cubes will appear across from, above, or below other cubes at the start of a level.
+
+Through the start of each new level, the player maintains full control of the ship and may continue playing as before.  
+
+h.) END OF GAME
+
+When the player’s shield level reaches or goes below 0%, the ship explodes, and the game ends. (For variable purposes, when the SHIELD variable goes below zero, the value automatically becomes zero, triggering the end of the game.) The words “GAME OVER” appear at the center of the screen for five seconds. 
+
+Then the screen is cleared, and if the player’s score is better than any scores on the high score table, he is taken to the screen below. Otherwise, the high score tables are displayed.
+ 
+i.) HIGH SCORE TABLES
+
+The game maintains two high score tables with ten entries each. The first table is the weekly high score table, which wipes itself on Mondays at 3:00 AM Eastern Time. The second table is the all-time high score table, which can only be reset manually. Each table entry is a text string with a limit of 3 characters (players’ initials) and a number (players’ scores).
+
+The high score display screen has two columns. On the left is WEEKLY HIGH SCORES, then a list of the 10 highest scores, ranked largest to smallest, and the players’ initials, each line numbered 1 through 10. On the right is ALL-TIME HIGH SCORES, then a list of the 10 highest scores, ranked largest to smallest, and the players’ initials, each line numbered 1 through 10. Beneath the tables is the following text: 
+
+PRESS SPACE TO RETURN TO THE HOME SCREEN
+
+When the player presses the space bar, the screen clears, and the home screen is displayed.
+
+j.) HIGH SCORE ENTRY
+
+When the player’s game ends, if the player’s score is greater than any score on the high score table, before the high score tables are displayed, the following text appears: 
+
+GREAT JOB! 
+
+YOU MADE THE HIGH SCORE TABLE!
+
+ENTER YOUR INITIALS BELOW. PRESS RETURN WHEN FINISHED:
+
+The player may then enter 3 letters in the space below. After the player presses return, the player’s initials and score then take their place in the high score table. The bottom score in the table is removed. The updated high score display screen then appears.
+

@@ -1,0 +1,26 @@
+1.) 
+
+I would like to write a software specification for a video game, and I need your help with writing it. 
+
+I want to build a classic arcade-style video game that can be hosted on a web page. A full description of the game is in the attached text file. 
+
+First, I would like to know which language would be best for programming such a game for the web. 
+
+Second, I would like you to review the full description of the game in the attached text file and ask follow-up questions if something is unclear BEFORE you start generating the specification.
+
+2.) 
+
+1.) Yes, collisions between cubes and the ship should use perfectly elastic physics. Cube rotation is purely visual and should not affect collisions. 
+2.) A maximum of 5 player bullets can be active at once. Bullets should disappear once they hit an object or reach the edge of the playing field. 
+3.) Yes, Electroball bullets look identical to the player's bullets, and Electroball bullets damage cubes and the ship. 
+4.) The player's shield level carries over to the next level. Yes, bonus points are added immediately to the score variable. 
+5.) Cube speeds do not change throughout the game. Only the number of cubes changes from level to level. 
+6.) Yes, classic vector-style sound effects should be included in the game. 
+7.) Yes, the background should be completely black. Antialias effects on the vector lines would be good as well. 
+8.) Scores should be stored on the web server, so they will require a backend service for persistence. 
+9.) Yes, the game should automatically resize to fit the browser window. 
+10.) Use variable frame rate support, please.
+
+3.) 
+
+Take this specification and create a TODO list with checkboxes to help implement one feature at a time. Order the features from easy to hard in phases. For each item in the list, also define acceptance criteria. The output should be in Markdown format.
