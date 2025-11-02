@@ -137,24 +137,24 @@
 
 ### **10. Implement Pause Functionality**
 
-* [ ] Press **P** to freeze game state (all movement, physics, timers).
-* [ ] Display centered “PAUSED” text.
-* [ ] Press **P** again to remove text and resume.
+* [x] Press **P** to freeze game state (all movement, physics, timers).
+* [x] Display centered "PAUSED" text.
+* [x] Press **P** again to remove text and resume.
 
 **Acceptance Criteria:**
 
 * Pressing P halts all motion instantly.
-* “PAUSED” text appears and disappears correctly.
+* "PAUSED" text appears and disappears correctly.
 * Game resumes seamlessly from same positions/velocities.
 
 ---
 
 ### **11. Implement Quit Confirmation**
 
-* [ ] Press **Q** to freeze game and display **“ARE YOU SURE YOU WANT TO QUIT? (Y/N)”**.
-* [ ] Press **Y** → end game, proceed to High Score flow.
-* [ ] Press **N** → cancel prompt, resume game.
-* [ ] If **Q** pressed while paused, replace “PAUSED” text with quit prompt (game remains frozen).
+* [x] Press **Q** to freeze game and display **"ARE YOU SURE YOU WANT TO QUIT? (Y/N)"**.
+* [x] Press **Y** → end game, proceed to High Score flow.
+* [x] Press **N** → cancel prompt, resume game.
+* [x] If **Q** pressed while paused, replace "PAUSED" text with quit prompt (game remains frozen).
 
 **Acceptance Criteria:**
 
@@ -167,9 +167,9 @@
 
 ### **12. Integrate Pause & Quit into Game State**
 
-* [ ] Add global flags `isPaused`, `isConfirmingQuit`.
-* [ ] Update all game systems (input, movement, collisions) to respect these states.
-* [ ] Ensure overlays always render on top of all other elements.
+* [x] Add global flags `isPaused`, `isConfirmingQuit`.
+* [x] Update all game systems (input, movement, collisions) to respect these states.
+* [x] Ensure overlays always render on top of all other elements.
 
 **Acceptance Criteria:**
 
