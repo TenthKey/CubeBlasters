@@ -3,6 +3,7 @@ import { CONFIG } from '../config';
 import { Ship } from '../entities/Ship';
 import { Bullet } from '../entities/Bullet';
 import { HUD } from '../ui/HUD';
+import { VectorFont } from '../utils/VectorFont';
 
 export class GameScene extends Phaser.Scene {
   private ship!: Ship;
@@ -29,11 +30,40 @@ export class GameScene extends Phaser.Scene {
   private thrustBlinkTimer: number = 0;
   private thrustVisible: boolean = false;
   
+  // Pause and Quit state (Phase 2)
+  private isPaused: boolean = false;
+  private isConfirmingQuit: boolean = false;
+  private pauseKey!: Phaser.Input.Keyboard.Key;
+  private quitKey!: Phaser.Input.Keyboard.Key;
+  private yesKey!: Phaser.Input.Keyboard.Key;
+  private noKey!: Phaser.Input.Keyboard.Key;
+  private overlayGraphics!: Phaser.GameObjects.Graphics;
+  private overlayFont: VectorFont | null = null;
+  private overlayTextGraphics: Phaser.GameObjects.Graphics | null = null;
+  
   constructor() {
     super({ key: 'GameScene' });
   }
   
   create(): void {
+    // Reset pause and quit state when starting new game
+    this.isPaused = false;
+    this.isConfirmingQuit = false;
+    
+    // Clear any existing overlay text
+    if (this.overlayTextGraphics) {
+      this.overlayTextGraphics.destroy();
+      this.overlayTextGraphics = null;
+    }
+    
+    // Clear bullets from previous game
+    this.bullets = [];
+    
+    // Reset game state
+    this.score = 0;
+    this.level = 1;
+    this.shield = 100;
+    
     // Set up playfield
     this.cameras.main.setBackgroundColor(CONFIG.BACKGROUND_COLOR);
     
@@ -49,6 +79,22 @@ export class GameScene extends Phaser.Scene {
     // Set up input
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.shiftKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
+    
+    // Set up pause and quit keys (Phase 2)
+    this.pauseKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.P);
+    this.quitKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.Q);
+    this.yesKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.Y);
+    this.noKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.N);
+    
+    // Set up overlay graphics and font for pause/quit messages
+    // Destroy existing overlay if it exists (from previous game)
+    if (this.overlayGraphics) {
+      this.overlayGraphics.destroy();
+    }
+    this.overlayGraphics = this.add.graphics();
+    this.overlayGraphics.setDepth(10000); // Render on top of everything
+    this.overlayGraphics.clear(); // Ensure it starts empty
+    this.overlayFont = new VectorFont(this);
     
     // Graphics object will be recreated each frame to prevent dimming when moving fast
     this.gameGraphics = null as any; // Will be created in render()
@@ -70,8 +116,19 @@ export class GameScene extends Phaser.Scene {
   }
   
   update(time: number, delta: number): void {
+    // Handle pause and quit input (Phase 2)
+    this.handlePauseAndQuit();
+    
     // Convert delta from milliseconds to seconds for physics calculations
     const deltaTime = delta / 1000;
+    
+    // Skip all game updates if paused or quitting, but still render
+    if (this.isPaused || this.isConfirmingQuit) {
+      // Render frozen game state, then overlay
+      this.render();
+      this.renderOverlay();
+      return;
+    }
     
     // Handle rotation
     if (this.cursors.left.isDown) {
@@ -123,8 +180,87 @@ export class GameScene extends Phaser.Scene {
     // Update HUD
     this.hud.update(this.score, this.level, this.shield);
     
-    // Render everything
-    this.render();
+    // Render everything (game state already rendered if paused/quitting)
+    if (!this.isPaused && !this.isConfirmingQuit) {
+      this.render();
+    }
+    this.renderOverlay();
+  }
+  
+  /**
+   * Handle pause and quit input (Phase 2)
+   */
+  private handlePauseAndQuit(): void {
+    // Handle pause toggle
+    if (Phaser.Input.Keyboard.JustDown(this.pauseKey)) {
+      if (this.isConfirmingQuit) {
+        // If quitting, replace quit prompt with pause text
+        this.isConfirmingQuit = false;
+        this.isPaused = true;
+      } else {
+        // Toggle pause
+        this.isPaused = !this.isPaused;
+      }
+    }
+    
+    // Handle quit prompt (only if not already quitting)
+    if (Phaser.Input.Keyboard.JustDown(this.quitKey) && !this.isConfirmingQuit) {
+      this.isConfirmingQuit = true;
+      // If paused, replace pause with quit prompt
+      if (this.isPaused) {
+        this.isPaused = false;
+      }
+    }
+    
+    // Handle quit confirmation
+    if (this.isConfirmingQuit) {
+      if (Phaser.Input.Keyboard.JustDown(this.yesKey)) {
+        // Confirm quit - end game and return to title (High Score flow comes in Phase 5)
+        this.scene.start('TitleScene');
+      } else if (Phaser.Input.Keyboard.JustDown(this.noKey)) {
+        // Cancel quit - resume game
+        this.isConfirmingQuit = false;
+      }
+    }
+  }
+  
+  /**
+   * Render overlay text for pause and quit (Phase 2)
+   */
+  private renderOverlay(): void {
+    // Destroy previous overlay text graphics if they exist
+    if (this.overlayTextGraphics) {
+      this.overlayTextGraphics.destroy();
+      this.overlayTextGraphics = null;
+    }
+    
+    // Clear overlay graphics
+    this.overlayGraphics.clear();
+    
+    if (!this.isPaused && !this.isConfirmingQuit) {
+      return; // No overlay needed
+    }
+    
+    const width = this.cameras.main.width;
+    const height = this.cameras.main.height;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    
+    if (this.isConfirmingQuit) {
+      // Display quit confirmation prompt
+      const quitText = "ARE YOU SURE YOU WANT TO QUIT? (Y/N)";
+      const textSize = 24;
+      const textWidth = this.overlayFont!.getTextWidth(quitText, textSize);
+      this.overlayTextGraphics = this.overlayFont!.drawText(centerX - textWidth / 2, centerY, quitText, textSize);
+      this.overlayTextGraphics.setDepth(10001); // Render on top of overlay graphics
+    } else if (this.isPaused) {
+      // Display pause text
+      const pauseText = "PAUSED";
+      const textSize = 32;
+      const textWidth = this.overlayFont!.getTextWidth(pauseText, textSize);
+      this.overlayTextGraphics = this.overlayFont!.drawText(centerX - textWidth / 2, centerY, pauseText, textSize);
+      this.overlayTextGraphics.setDepth(10001); // Render on top of overlay graphics
+    }
   }
   
   private handleShipWallCollisions(): void {
